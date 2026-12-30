@@ -2775,7 +2775,7 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
 name = "sinodeck-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "chrono",
  "rusqlite",
@@ -2787,7 +2787,7 @@ dependencies = [
 
 [[package]]
 name = "sinodeck-data-builder"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "rusqlite",
  "serde",
@@ -2797,7 +2797,7 @@ dependencies = [
 
 [[package]]
 name = "sinodeck-dev-server"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "axum",
  "serde",
@@ -2808,7 +2808,7 @@ dependencies = [
 
 [[package]]
 name = "sinodeck-tauri"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "axum",
  "serde",

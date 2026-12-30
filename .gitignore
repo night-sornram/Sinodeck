@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Rust / Tauri build artifacts
+target/
+
+# Frontend build output
+dist/
+
+# Runtime SQLite user databases & WAL files
+*.db-wal
+*.db-shm
+.sinodeck-dev/
+
+# Bundled compiled lexical DB (generated via `pnpm build:data`)
+src-tauri/resources/lexical.db
+
+# OS & Editor
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Packaged apps for installing
+release/
+
+# Lexical DB copies made by mobile builds
+src-tauri/gen/apple/assets/resources/lexical.db
+src-tauri/gen/android/app/src/main/assets/resources/lexical.db

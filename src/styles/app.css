@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+:root {
+  /* Raw Xuan Paper (Light) & Duan Inkstone (Dark) palette tokens */
+  --bg-canvas-light: #f5efe4;
+  --bg-canvas-dark: #141311;
+
+  --bg-sheet-light: #fcf9f3;
+  --bg-sheet-dark: #1e1c19;
+
+  --bg-inset-light: #ece3d3;
+  --bg-inset-dark: #282521;
+
+  --bg-elevated-light: #ffffff;
+  --bg-elevated-dark: #25221e;
+
+  --ink-primary-light: #1b1815;
+  --ink-primary-dark: #f3ede2;
+
+  --ink-secondary-light: #5c5347;
+  --ink-secondary-dark: #afa596;
+
+  --ink-muted-light: #877c6d;
+  --ink-muted-dark: #7d7468;
+
+  --border-subtle-light: #ddd2bf;
+  --border-subtle-dark: #34302b;
+
+  --border-strong-light: #c4b59d;
+  --border-strong-dark: #4a443c;
+
+  --seal-red-light: #b82d20;
+  --seal-red-dark: #e55b4d;
+
+  --seal-red-soft-light: #f8e5e2;
+  --seal-red-soft-dark: #381d1a;
+
+  --jade-light: #21634d;
+  --jade-dark: #57b897;
+
+  --jade-soft-light: #e1f0ea;
+  --jade-soft-dark: #19332a;
+
+  --amber-light: #9a5406;
+  --amber-dark: #ebb352;
+
+  --cobalt-light: #274c8b;
+  --cobalt-dark: #7da8f5;
+
+  --grid-line-light: #dfc9b8;
+  --grid-line-dark: #3b332c;
+
+  --brush-ink-light: #171412;
+  --brush-ink-dark: #f5efe4;
+
+  /* Baseline fallback assignments before light-dark() */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-sheet: var(--bg-sheet-light);
+  --bg-inset: var(--bg-inset-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --seal-red: var(--seal-red-light);
+  --seal-red-soft: var(--seal-red-soft-light);
+  --jade: var(--jade-light);
+  --jade-soft: var(--jade-soft-light);
+  --amber: var(--amber-light);
+  --cobalt: var(--cobalt-light);
+  --grid-line: var(--grid-line-light);
+  --brush-ink: var(--brush-ink-light);
+
+  /* Mandarin tone colors */
+  --tone-1: var(--seal-red-light);
+  --tone-2: var(--amber-light);
+  --tone-3: var(--jade-light);
+  --tone-4: var(--cobalt-light);
+  --tone-5: var(--ink-secondary-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-sheet: var(--bg-sheet-dark);
+    --bg-inset: var(--bg-inset-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --seal-red: var(--seal-red-dark);
+    --seal-red-soft: var(--seal-red-soft-dark);
+    --jade: var(--jade-dark);
+    --jade-soft: var(--jade-soft-dark);
+    --amber: var(--amber-dark);
+    --cobalt: var(--cobalt-dark);
+    --grid-line: var(--grid-line-dark);
+    --brush-ink: var(--brush-ink-dark);
+
+    --tone-1: var(--seal-red-dark);
+    --tone-2: var(--amber-dark);
+    --tone-3: var(--jade-dark);
+    --tone-4: var(--cobalt-dark);
+    --tone-5: var(--ink-secondary-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-sheet: light-dark(var(--bg-sheet-light), var(--bg-sheet-dark));
+    --bg-inset: light-dark(var(--bg-inset-light), var(--bg-inset-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --seal-red: light-dark(var(--seal-red-light), var(--seal-red-dark));
+    --seal-red-soft: light-dark(var(--seal-red-soft-light), var(--seal-red-soft-dark));
+    --jade: light-dark(var(--jade-light), var(--jade-dark));
+    --jade-soft: light-dark(var(--jade-soft-light), var(--jade-soft-dark));
+    --amber: light-dark(var(--amber-light), var(--amber-dark));
+    --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --brush-ink: light-dark(var(--brush-ink-light), var(--brush-ink-dark));
+
+    --tone-1: light-dark(var(--seal-red-light), var(--seal-red-dark));
+    --tone-2: light-dark(var(--amber-light), var(--amber-dark));
+    --tone-3: light-dark(var(--jade-light), var(--jade-dark));
+    --tone-4: light-dark(var(--cobalt-light), var(--cobalt-dark));
+    --tone-5: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--seal-red);
+  scrollbar-color: var(--border-strong) transparent;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Form-factor target sizing (WCAG 2.5.8 / 2.5.5) */
+  --target-size: 24px;
+  --font-ui: "Avenir Next", "Sukhumvit Set", "Sarabun", "Thonburi", "Noto Sans Thai", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-editorial: "Songti SC", "Iowan Old Style", "Sukhumvit Set", "Sarabun", "Thonburi", Georgia, serif;
+  --font-kaiti: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 14% 8%, color-mix(in oklab, var(--seal-red) 5%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 90%, color-mix(in oklab, var(--jade) 5%, transparent), transparent 45%);
+  color: var(--ink-primary);
+  overflow-wrap: break-word;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  font-family: var(--font-editorial);
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+:where(
+  button,
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"]),
+  [role="button"],
+  nav a,
+  label:has(input[type="checkbox"], input[type="radio"])
+) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+
+:where([role="button"], nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.font-kaiti {
+  font-family: var(--font-kaiti);
+}
+
+.font-cjk-struct {
+  font-family: "PingFang SC", "Songti SC", "Heiti SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Native Top-Layer Modal Dialog rules (no unconditional display on dialog!) */
+dialog:modal {
+  margin: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-sheet);
+  color: var(--ink-primary);
+  border-radius: 1rem;
+  padding: 0;
+  max-inline-size: min(42rem, calc(100vw - 1.5rem));
+  inline-size: 100%;
+  max-block-size: calc(
+    100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 13, 11, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+/* Adaptive Container Query Study Workbench:
+   Stacked single-column on phone / cover screen (~353px);
+   Two-pane calligraphy split on unfolded foldable (~724px) & desktop (>= 640px container). */
+.study-stage-container {
+  container: study-stage / inline-size;
+}
+
+.study-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .study-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+}
+
+@supports (container-type: inline-size) {
+  @media (min-width: 700px) {
+    .study-workbench {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  @container study-stage (inline-size >= 41rem) {
+    .study-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      align-items: start;
+      gap: 1.25rem;
+    }
+  }
+}
+
+/* Safe-area bottom navigation bar for mobile & foldable portrait */
+.mobile-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* Scratchpad surface prevents touch scrolling or pinch-zooming mid-stroke */
+.scratchpad-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+@keyframes shake-reject {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+.animate-shake {
+  animation: shake-reject 260ms ease-in-out;
+}

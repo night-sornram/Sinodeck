@@ -8,6 +8,14 @@
   "permissions": [
     "core:default",
     "dialog:allow-save",
-    "fs:allow-write-text-file"
+    "fs:allow-write-text-file",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "http://*:*"
+        }
+      ]
+    }
   ]
 }

@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import { fetch as nativeFetch } from '@tauri-apps/plugin-http';
 import type {
   BulkImportInput,
   BulkImportReport,
@@ -102,10 +103,16 @@ export const api = {
    * Direct Peer-to-Peer LAN / Tailscale bidirectional oplog sync:
    * Exports local bundle -> exchanges with remote peer URL -> applies peer's merged bundle locally.
    */
+  getSyncAddress: () =>
+    isTauriRuntime()
+      ? invoke<string | null>('get_sync_address')
+      : Promise.resolve(null),
   syncWithPeerUrl: async (peerBaseUrl: string): Promise<MergeReport> => {
     const cleanUrl = peerBaseUrl.trim().replace(/\/+$/, '');
     const localBundle = await api.exportBundle();
-    const res = await fetch(`${cleanUrl}/api/sync_exchange`, {
+    // Mobile webviews block plain-HTTP requests, so apps send this one natively
+    const send = isTauriRuntime() ? nativeFetch : fetch;
+    const res = await send(`${cleanUrl}/api/sync_exchange`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ bundle: localBundle }),

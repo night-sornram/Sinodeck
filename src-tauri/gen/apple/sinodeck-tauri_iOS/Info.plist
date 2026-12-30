@@ -40,5 +40,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>ใช้ซิงค์ชุดคำศัพท์และความก้าวหน้ากับ Mac ของคุณ (Syncs your decks and progress with your Mac)</string>
 </dict>
 </plist>

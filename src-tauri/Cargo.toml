@@ -18,3 +18,9 @@ sinodeck-core = { path = "../crates/sinodeck-core" }
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
+tauri-plugin-http = { version = "2", default-features = false }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["net"] }
+uuid.workspace = true

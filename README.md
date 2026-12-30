@@ -59,3 +59,15 @@ pnpm dev:ui       # opens http://localhost:1420 proxied to :3456
 | `G` / `H` / `S` | Toggle ghost trace / Pulse single-stroke hint / Animate stroke order |
 | `A` | Pronounce active Chinese word |
 | `Cmd/Ctrl + K` | Jump to Offline CC-CEDICT Dictionary |
+
+## Syncing Your Devices
+
+1. Keep Sinodeck open on the Mac and go to **Sync & Stats**. Card 3 shows this Mac's address.
+2. On a phone or iPad on the same Wi-Fi, type that address into the same card and press **Exchange Now**.
+
+Both sides end up with the same decks and progress. The address contains a secret code: anyone who has it and is on your network can read and change your study data. Traffic is plain HTTP, so sync only on networks you trust (or over Tailscale). To get a new code, delete `sync-code` from the app's data folder and reopen the app.
+
+## Data Sources & Licenses
+
+- Dictionary: [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), converted to SQLite with Thai glosses added for core entries.
+- Stroke data: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) via [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), derived from Arphic fonts under the [Arphic Public License](licenses/ARPHICPL.TXT).

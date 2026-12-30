@@ -7,7 +7,8 @@ import {
   Library,
   WifiOff,
 } from 'lucide-react';
-import { api } from './lib/api';
+import { listen } from '@tauri-apps/api/event';
+import { api, isTauriRuntime } from './lib/api';
 import { UI_COPY } from './lib/i18n';
 import type {
   DashboardStats,
@@ -77,6 +78,12 @@ export function App() {
 
   useEffect(() => {
     void refreshCoreData();
+  }, [refreshCoreData]);
+
+  useEffect(() => {
+    if (!isTauriRuntime()) return;
+    const unlisten = listen('data-synced', () => void refreshCoreData());
+    return () => void unlisten.then((stop) => stop());
   }, [refreshCoreData]);
 
   useEffect(() => {

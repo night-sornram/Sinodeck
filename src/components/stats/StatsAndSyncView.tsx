@@ -55,6 +55,11 @@ export function StatsAndSyncView({
     ok: boolean;
   } | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
+  const [syncAddress, setSyncAddress] = useState<string | null>(null);
+
+  useEffect(() => {
+    void api.getSyncAddress().then(setSyncAddress);
+  }, []);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -918,11 +923,21 @@ export function StatsAndSyncView({
                   ? 'ซิงค์สองทางกับอุปกรณ์อื่นในเครือข่ายเดียวกันทันที'
                   : 'Bidirectionally exchange HLC oplogs with another device on LAN/Tailscale.'}
               </p>
+              {syncAddress && (
+                <p className="mt-2 text-xs leading-relaxed">
+                  {lang === 'th'
+                    ? 'ที่อยู่ของเครื่องนี้ (พิมพ์ในมือถือหรือ iPad และเก็บเป็นความลับ):'
+                    : 'This computer’s address (enter it on your phone or iPad, and keep it private):'}{' '}
+                  <strong className="font-mono-tech break-all select-all">
+                    {syncAddress}
+                  </strong>
+                </p>
+              )}
               <input
                 type="url"
                 value={peerUrl}
                 onChange={(e) => setPeerUrl(e.target.value)}
-                placeholder="http://100.64.0.2:3456"
+                placeholder="http://192.168.1.10:3457/…"
                 aria-label="Peer sync URL"
                 className="mt-2.5 w-full rounded-lg border px-2.5 py-1.5 font-mono-tech text-xs"
                 style={{

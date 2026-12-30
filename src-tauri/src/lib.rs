@@ -1,3 +1,6 @@
+#[cfg(desktop)]
+mod sync_server;
+
 use serde_json::{json, Value};
 use sinodeck_core::strokes::StrokeEvaluation;
 use sinodeck_core::*;
@@ -146,6 +149,20 @@ fn sync_folder(state: State<'_, EngineState>, folder_path: String) -> CmdResult<
     state.0.sync_with_folder(folder_path).map_err(map_err)
 }
 
+/// The address other devices enter to sync with this app; `None` on phones and tablets.
+#[tauri::command]
+fn get_sync_address(app: tauri::AppHandle) -> Option<String> {
+    #[cfg(desktop)]
+    return app
+        .try_state::<sync_server::SyncCode>()
+        .and_then(|code| sync_server::address(&code.0));
+    #[cfg(mobile)]
+    {
+        let _ = app;
+        None
+    }
+}
+
 /// Android keeps resources compressed inside the APK, where SQLite cannot open them, so unpack once per app version.
 #[cfg(target_os = "android")]
 fn unpack_lexical_db(
@@ -176,6 +193,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_http::init())
         .setup(|app| {
             let app_data_dir = app
                 .path()
@@ -201,7 +219,14 @@ pub fn run() {
 
             let engine = SinodeckEngine::open(&user_db, resource_lex.as_deref())
                 .expect("Failed to initialize local-first Sinodeck SQLite engine");
-            app.manage(EngineState(Arc::new(engine)));
+            let engine = Arc::new(engine);
+            #[cfg(desktop)]
+            {
+                let code = sync_server::load_or_create_code(&app_data_dir)?;
+                sync_server::start(app.handle().clone(), engine.clone(), code.clone());
+                app.manage(sync_server::SyncCode(code));
+            }
+            app.manage(EngineState(engine));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -224,6 +249,7 @@ pub fn run() {
             export_bundle,
             import_bundle,
             sync_folder,
+            get_sync_address,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Sinodeck Tauri application");

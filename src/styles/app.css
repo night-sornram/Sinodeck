@@ -300,6 +300,7 @@ dialog::backdrop {
 
 /* Scratchpad surface prevents touch scrolling or pinch-zooming mid-stroke */
 .scratchpad-canvas {
+  color: var(--brush-ink);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;

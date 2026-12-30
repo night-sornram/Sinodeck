@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   evaluateUserStrokeLocal,
   hanziMedianToScreen,
+  inkPressure,
   resamplePolyline,
   type Point2D,
 } from './strokeMath';
@@ -72,5 +73,13 @@ describe('strokeMath offline calligraphy evaluator', () => {
     ];
     const res = evaluateUserStrokeLocal(bottomRightUser, topDotGlyph);
     expect(res.accepted).toBe(false);
+  });
+
+  it('ignores finger pressure and clamps stylus pressure', () => {
+    expect(inkPressure('touch', 2.4)).toBe(0.5);
+    expect(inkPressure('mouse', 0.5)).toBe(0.5);
+    expect(inkPressure('pen', 0.3)).toBe(0.3);
+    expect(inkPressure('pen', 2.4)).toBe(1);
+    expect(inkPressure('pen', 0)).toBe(0.5);
   });
 });

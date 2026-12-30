@@ -10,6 +10,14 @@ export function hanziMedianToScreen(medianGlyph: Point2D[]): Point2D[] {
   return medianGlyph.map(([x, y]) => [x, 900 - y]);
 }
 
+/**
+ * Brush pressure in 0..1. Only a stylus measures it: phones report arbitrary
+ * finger values (even above 1), so 0.5 tells the brush to vary by speed instead.
+ */
+export function inkPressure(pointerType: string, pressure: number): number {
+  return pointerType === 'pen' && pressure > 0 ? Math.min(pressure, 1) : 0.5;
+}
+
 export function distance2D(a: Point2D, b: Point2D): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
 }

@@ -19,7 +19,11 @@ import {
 } from 'lucide-react';
 import { localizeStrokeFeedback, UI_COPY } from '../../lib/i18n';
 import type { HanziCharacter, UiLanguage } from '../../lib/types';
-import { evaluateUserStrokeLocal, type Point2D } from '../../lib/strokeMath';
+import {
+  evaluateUserStrokeLocal,
+  inkPressure,
+  type Point2D,
+} from '../../lib/strokeMath';
 import { HanziGlyphSvg, type GridStyle } from './HanziGlyphSvg';
 
 export type ScratchpadMode = 'guided' | 'freehand';
@@ -100,7 +104,7 @@ export function HandwritingScratchpad({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const livePointsRef = useRef<InkPoint[]>([]);
-  const isDrawingRef = useRef(false);
+  const drawingPointerRef = useRef<number | null>(null);
   const wordCompletedNotifiedRef = useRef(false);
 
   useEffect(() => {
@@ -115,7 +119,7 @@ export function HandwritingScratchpad({
     setFeedback(null);
     setAnimatingStep(null);
     livePointsRef.current = [];
-    isDrawingRef.current = false;
+    drawingPointerRef.current = null;
     wordCompletedNotifiedRef.current = false;
   }, [cardKey, safeChars, defaultMode]);
 
@@ -172,11 +176,8 @@ export function HandwritingScratchpad({
     ctx.save();
     ctx.scale(scaleX, scaleY);
 
-    const inkColor =
-      getComputedStyle(document.documentElement)
-        .getPropertyValue('--brush-ink')
-        .trim() || '#1b1815';
-    ctx.fillStyle = inkColor;
+    // Read the resolved `color`: canvas rejects the raw light-dark() variable and paints black
+    ctx.fillStyle = getComputedStyle(canvas).color;
 
     const renderBrushPolygon = (pts: InkPoint[], alpha = 1) => {
       if (pts.length === 0) return;
@@ -253,12 +254,14 @@ export function HandwritingScratchpad({
       1024,
       Math.max(0, ((clientY - r.top) / Math.max(r.height, 1)) * 1024),
     );
-    return [x, y, pressure > 0 ? pressure : 0.5];
+    return [x, y, pressure];
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.preventDefault();
+    // A second finger or resting palm must not disturb the stroke; a stylus takes over
+    if (drawingPointerRef.current !== null && e.pointerType !== 'pen') return;
     if (animatingStep !== null) setAnimatingStep(null);
 
     try {
@@ -266,13 +269,19 @@ export function HandwritingScratchpad({
     } catch {
       // ignore synthetic events
     }
-    isDrawingRef.current = true;
-    livePointsRef.current = [toNormalized1024(e.clientX, e.clientY, e.pressure)];
+    drawingPointerRef.current = e.pointerId;
+    livePointsRef.current = [
+      toNormalized1024(
+        e.clientX,
+        e.clientY,
+        inkPressure(e.pointerType, e.pressure),
+      ),
+    ];
     repaintCanvas();
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawingRef.current) return;
+    if (drawingPointerRef.current !== e.pointerId) return;
     e.preventDefault();
     const native = e.nativeEvent as PointerEvent;
     const coalesced =
@@ -282,15 +291,19 @@ export function HandwritingScratchpad({
     const eventsToRead = coalesced.length > 0 ? coalesced : [native];
     for (const ev of eventsToRead) {
       livePointsRef.current.push(
-        toNormalized1024(ev.clientX, ev.clientY, ev.pressure),
+        toNormalized1024(
+          ev.clientX,
+          ev.clientY,
+          inkPressure(e.pointerType, ev.pressure),
+        ),
       );
     }
     repaintCanvas();
   };
 
-  const finishStroke = () => {
-    if (!isDrawingRef.current) return;
-    isDrawingRef.current = false;
+  const finishStroke = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (drawingPointerRef.current !== e.pointerId) return;
+    drawingPointerRef.current = null;
     const pts = livePointsRef.current;
     livePointsRef.current = [];
 
